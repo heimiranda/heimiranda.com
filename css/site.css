@@ -1,6 +1,6 @@
 /* Layout: one spiral notebook on a desk; colored divider tabs flip between four pages. Single paper look on purpose. */
-@font-face { font-family: "Heimar Tidy"; src: url(../fonts/heimar-tidy.ttf) format("truetype"); font-display: block; }
-@font-face { font-family: "Heimar Original"; src: url(../fonts/heimar-original.ttf) format("truetype"); font-display: block; }
+@font-face { font-family: "Heimar Tidy"; src: url(../fonts/heimar-tidy.ttf?v=2) format("truetype"); font-display: block; }
+@font-face { font-family: "Heimar Original"; src: url(../fonts/heimar-original.ttf?v=2) format("truetype"); font-display: block; }
 :root {
   color-scheme: light;
   --desk: #E6DACB;
