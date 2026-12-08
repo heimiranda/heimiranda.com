@@ -1,4 +1,4 @@
-/* Ambient sound for heimiranda.com: wind, cicadas, birds and distant thunder,
+/* Ambient sound for heimiranda.com: wind in the trees, a distant owl, cicadas, birds and distant thunder,
    all generated live in the browser. Nothing is downloaded. */
 /* ───────── sound: all generated live with Web Audio, nothing downloaded ───────── */
 window.Sound = (() => {
@@ -22,26 +22,79 @@ window.Sound = (() => {
     o.connect(g).connect(target); o.start(); return o;
   }
 
-  /* wind + leaves: low rushing air that swells in gusts, with a crisp leafy hiss on top */
+  /* wind in the trees: a soft breeze that comes and goes at its own pace (never in regular
+     swells, which is what makes wind sound like waves), carrying a rustle of leaves */
   function wind() {
-    const src = noise(brownBuf), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-    lp.type = "lowpass"; lp.frequency.value = 700; g.gain.value = 0.16;
-    lfo(0.06, 350, lp.frequency); lfo(0.045, 0.07, g.gain);
-    src.connect(lp).connect(g).connect(amb); src.start();
-    const leaves = noise(), hp = ctx.createBiquadFilter(), bp = ctx.createBiquadFilter(), lg = ctx.createGain();
-    hp.type = "highpass"; hp.frequency.value = 2400; bp.type = "peaking"; bp.frequency.value = 5200; bp.gain.value = 4;
-    lg.gain.value = 0.0;
-    leaves.connect(hp).connect(bp).connect(lg).connect(amb); leaves.start();
-    const gust = () => {
-      const t = ctx.currentTime, peak = R(0.018, 0.045), up = R(1.5, 3), hold = R(1, 3), down = R(2.5, 5);
-      lg.gain.cancelScheduledValues(t); lg.gain.setValueAtTime(lg.gain.value, t);
-      // leaves flutter: tiny random wobbles while the gust passes
-      lg.gain.linearRampToValueAtTime(peak, t + up);
-      for (let k = 0; k < 10; k++) lg.gain.linearRampToValueAtTime(peak * R(0.6, 1.15), t + up + (hold * k) / 10);
-      lg.gain.linearRampToValueAtTime(0.004, t + up + hold + down);
-      later(gust, (up + hold + down) * 1000 + R(3000, 9000));
+    // the air itself: a gentle mid-range whoosh, with the deep rumble filtered away
+    const air = noise(), ahp = ctx.createBiquadFilter(), abp = ctx.createBiquadFilter(), ag = ctx.createGain();
+    ahp.type = "highpass"; ahp.frequency.value = 320;
+    abp.type = "bandpass"; abp.frequency.value = 750; abp.Q.value = 0.6;
+    ag.gain.value = 0.012;
+    air.connect(ahp).connect(abp).connect(ag).connect(amb); air.start();
+    // the leaves: a papery rustle, split left and right like branches on both sides
+    const leaf = [-0.55, 0.55].map(pan => {
+      const src = noise(), bp = ctx.createBiquadFilter(), shelf = ctx.createBiquadFilter(), g = ctx.createGain(), flut = ctx.createGain(), p = ctx.createStereoPanner();
+      bp.type = "bandpass"; bp.frequency.value = R(2600, 3400); bp.Q.value = 0.7;
+      shelf.type = "highshelf"; shelf.frequency.value = 5000; shelf.gain.value = -6;
+      g.gain.value = 0.003; flut.gain.value = 1; p.pan.value = pan;
+      src.connect(bp).connect(shelf).connect(flut).connect(g).connect(p).connect(amb); src.start();
+      return { g, flut, bp };
+    });
+    // leaves don't hiss steadily: they patter and flutter, so their loudness jitters very quickly
+    const flutter = () => {
+      const t = ctx.currentTime;
+      leaf.forEach(({ flut }) => {
+        flut.gain.cancelScheduledValues(t); flut.gain.setValueAtTime(flut.gain.value, t);
+        for (let s = 0.05; s < 2.1; s += R(0.03, 0.09)) flut.gain.linearRampToValueAtTime(Math.random() < 0.15 ? R(0.2, 0.45) : R(0.65, 1.2), t + s);
+      });
+      later(flutter, 2000);
     };
-    later(gust, 800);
+    // the breeze: picks a new strength every few seconds and drifts there smoothly
+    const breeze = () => {
+      const t = ctx.currentTime, x = Math.random() < 0.3 ? R(0, 0.15) : R(0.25, 1), ease = R(0.8, 2.2);
+      ag.gain.setTargetAtTime(0.012 + 0.05 * x, t, ease);
+      leaf.forEach(({ g, bp }) => {
+        g.gain.setTargetAtTime(0.003 + R(0.03, 0.045) * x, t + R(0, 0.6), ease);
+        bp.frequency.setTargetAtTime(2400 + 1400 * x + R(-200, 200), t, ease * 1.5);
+      });
+      later(breeze, R(1800, 5200));
+    };
+    later(flutter, 300); later(breeze, 500);
+  }
+
+  /* an owl somewhere far off in the trees: a soft "hoo, hoo-hoo… hooo" now and then */
+  function owl() {
+    const far = ctx.createBiquadFilter(), echo = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain(), bus = ctx.createGain();
+    far.type = "lowpass"; far.frequency.value = 900;              // distance softens the edges
+    echo.delayTime.value = 0.28; fb.gain.value = 0.28; wet.gain.value = 0.22;
+    bus.connect(far).connect(amb);
+    far.connect(echo); echo.connect(fb).connect(echo); echo.connect(wet).connect(amb);
+    function hoo(t, f, dur, vol, pan) {
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), h2 = ctx.createGain(), g = ctx.createGain(), p = ctx.createStereoPanner();
+      const breath = noise(), bp = ctx.createBiquadFilter(), bg = ctx.createGain();
+      o.type = "sine"; o2.type = "sine";
+      o.frequency.setValueAtTime(f * 0.96, t); o.frequency.linearRampToValueAtTime(f * 1.02, t + dur * 0.3); o.frequency.linearRampToValueAtTime(f * 0.93, t + dur);
+      o2.frequency.setValueAtTime(f * 1.92, t); o2.frequency.linearRampToValueAtTime(f * 2.04, t + dur * 0.3); o2.frequency.linearRampToValueAtTime(f * 1.86, t + dur);
+      h2.gain.value = 0.12;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(0.08, dur * 0.3));
+      g.gain.setValueAtTime(vol * 0.9, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      bp.type = "bandpass"; bp.frequency.value = f; bp.Q.value = 4; bg.gain.value = vol * 0.35;  // a little breath in the hoot
+      p.pan.value = pan;
+      o.connect(g); o2.connect(h2).connect(g); breath.connect(bp).connect(bg).connect(g);
+      g.connect(p).connect(bus);
+      [o, o2, breath].forEach(n => { n.start(t); n.stop(t + dur + 0.05); });
+    }
+    const call = () => {
+      const t = ctx.currentTime + 0.1, f = R(310, 360), pan = Math.random() < 0.5 ? R(-0.85, -0.45) : R(0.45, 0.85), v = R(0.05, 0.08);
+      // the classic rhythm: hoo … hoo-hoo … hooo
+      hoo(t, f, 0.42, v * 0.8, pan);
+      hoo(t + 0.75, f * 1.04, 0.2, v, pan);
+      hoo(t + 1.0, f * 1.04, 0.22, v, pan);
+      hoo(t + 1.45, f * 0.97, 0.7, v * 0.9, pan);
+      // sometimes it calls again a little later, from the same tree
+      later(call, Math.random() < 0.35 ? R(5000, 9000) : R(28000, 60000));
+    };
+    later(call, R(9000, 15000));
   }
 
   /* cicadas: buzzy high choruses that rise and fade */
@@ -88,7 +141,7 @@ window.Sound = (() => {
       const t = ctx.currentTime, src = noise(brownBuf), lp = ctx.createBiquadFilter(), g = ctx.createGain();
       lp.type = "lowpass"; lp.frequency.value = R(120, 200); g.gain.value = 0;
       src.connect(lp).connect(g).connect(amb); src.start(t);
-      const peak = R(0.5, 0.85), dur = R(4, 7);
+      const peak = R(0.16, 0.28), dur = R(4, 7);   // kept far away, so it never swells like surf
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak * 0.6, t + 0.5);
       g.gain.linearRampToValueAtTime(peak, t + 1.1); g.gain.linearRampToValueAtTime(peak * 0.5, t + 1.8);
       g.gain.linearRampToValueAtTime(peak * 0.8, t + 2.4); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -137,7 +190,7 @@ window.Sound = (() => {
       sfx = ctx.createGain(); sfx.gain.value = 0.8; sfx.connect(master);
     }
     await ctx.resume(); on = true;
-    if (!amb._built) { wind(); cicadas(); birds(); thunder(); amb._built = true; }
+    if (!amb._built) { wind(); owl(); cicadas(); birds(); thunder(); amb._built = true; }
     const t = ctx.currentTime; amb.gain.cancelScheduledValues(t); amb.gain.setValueAtTime(amb.gain.value, t); amb.gain.linearRampToValueAtTime(1, t + 3);
     return true;
   }
