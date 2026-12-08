@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>heimiranda · millennial musings</title>
+<meta name="claude:search" content="A personal writing website styled as a spiral notebook on a desk, written in a handwriting font. Colored divider tabs flip between home, writings, about and contact pages, with sticky notes, doodles, polaroids and a tarot card. Visitors read journal-style essays and poems, switch the handwriting style, and can turn on ambient nature sounds.">
+<meta name="description" content="Notes, thoughts, and writing from San Isidro. The notebook of Heimar Miranda.">
+<meta property="og:title" content="heimiranda · millennial musings">
+<meta property="og:description" content="Notes, thoughts, and writing from San Isidro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://heimiranda.com/">
+<meta property="og:image" content="https://heimiranda.com/images/me.jpg">
+<meta name="theme-color" content="#E6DACB">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/heimar-tidy.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toggle" role="group" aria-label="Handwriting version">
+      <span class="hint" style="padding-left:8px">handwriting:</span>
+      <button type="button" id="hw-tidy" aria-pressed="true">tidied</button>
+      <button type="button" id="hw-orig" aria-pressed="false">as written</button>
+    </div>
+    <div class="tool-right">
+      <button type="button" class="sound-btn" id="sound-btn" aria-pressed="false" title="Turn sound on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16 9.5c1 .8 1.5 1.6 1.5 2.5s-.5 1.7-1.5 2.5"/><path class="w2" d="M18.5 7c1.8 1.4 2.7 3.1 2.7 5s-.9 3.6-2.7 5"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+        <span id="sound-label">sound off</span>
+      </button>
+      
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Notebook sections">
+    <button class="tab" role="tab" data-p="home" aria-selected="true">home<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 C20 1, 35 8, 52 4 S 85 2, 98 5"/></svg></button>
+    <button class="tab" role="tab" data-p="writings" aria-selected="false">writings<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 C20 1, 35 8, 52 4 S 85 2, 98 5"/></svg></button>
+    <button class="tab" role="tab" data-p="about" aria-selected="false">about<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 C20 1, 35 8, 52 4 S 85 2, 98 5"/></svg></button>
+    <button class="tab" role="tab" data-p="contact" aria-selected="false">contact<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 C20 1, 35 8, 52 4 S 85 2, 98 5"/></svg></button>
+  </nav>
+
+  <div class="book">
+    <button type="button" class="desk-item tarot" id="tarot" aria-label="A tarot card peeking out from behind the notebook. Flip it."><span class="card"><span class="face front"><svg viewBox="0 0 110 196">
+<rect x="3" y="3" width="104" height="190" rx="5"/>
+<text x="55" y="22" text-anchor="middle" font-size="14">XVII</text>
+<path class="gold" d="M55 40 L61 62 L84 64 L66 77 L72 100 L55 87 L38 100 L44 77 L26 64 L49 62 Z"/>
+<path d="M22 44 L23.5 48 L27.5 49 L23.5 50 L22 54 L20.5 50 L16.5 49 L20.5 48 Z"/>
+<path d="M90 36 L91 39 L94 40 L91 41 L90 44 L89 41 L86 40 L89 39 Z"/>
+<path d="M88 104 L89 107 L92 108 L89 109 L88 112 L87 109 L84 108 L87 107 Z"/>
+<path d="M20 102 L21 105 L24 106 L21 107 L20 110 L19 107 L16 106 L19 105 Z"/>
+<path d="M55 106 C50 118 44 120 40 132 M55 106 C60 118 66 120 70 132"/>
+<path class="sea" d="M10 140 C20 134 30 134 40 140 S 60 146 70 140 S 90 134 100 140"/>
+<path class="sea" d="M10 150 C20 144 30 144 40 150 S 60 156 70 150 S 90 144 100 150"/>
+<text x="55" y="178" text-anchor="middle" font-size="15">the star</text>
+</svg></span><span class="face back"><span>a little hope,<br>tucked away</span></span></span></button><div class="desk-item pencil" aria-hidden="true"><svg viewBox="0 0 210 22"><path d="M30 3 H200 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H30 Z" fill="#E9B949" stroke="#B88A22" stroke-width="1"/>
+<path d="M30 3 L4 11 L30 19 Z" fill="#E8CFA6" stroke="#B89A6E" stroke-width="1"/><path d="M4 11 L11 8.8 L11 13.2 Z" fill="#3A332E"/>
+<path d="M30 8 H200 M30 14 H200" stroke="#C99A2E" stroke-width=".8" opacity=".6"/>
+<rect x="188" y="3" width="10" height="16" fill="#C8C2BA" stroke="#9B958D" stroke-width="1"/><path d="M198 3 h4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-4 Z" fill="#E59AAE" stroke="#C47288" stroke-width="1"/></svg></div>
+    <div class="holes"></div><div class="rings"></div>
+    <div class="pages">
+
+      <!-- HOME -->
+      <section class="page current" id="p-home" role="tabpanel" aria-label="home">
+        
+        <div class="clutter coffee drip hide-sm" style="--r:20deg; right:120px; bottom:-26px;" aria-hidden="true"></div><div class="clutter clip hide-sm" style="top:58px; right:196px; transform:rotate(-8deg)" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 4 L7 34 C7 39 15 39 15 34 L15 9 C15 6 11 6 11 9 L11 30"/><path class="shine" d="M8 8 L8 30"/></svg></div><div class="clutter flower hide-sm" style="left:22px; bottom:96px; transform:rotate(-24deg)" aria-hidden="true"><svg viewBox="0 0 80 90"><path d="M40 44 C38 60 34 72 30 86"/><path class="leaf" d="M35 66 C26 60 20 62 18 66 C24 70 30 70 35 66Z"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(0 40 40)"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(72 40 40)"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(144 40 40)"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(216 40 40)"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(288 40 40)"/><circle cx="40" cy="40" r="5"/></svg></div><div class="clutter c-line hide-sm" style="left:96px; bottom:28px; width:44px; transform:rotate(-6deg)" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 21 L7 5 L18 15"/><path d="M28 21 L33 5 L22 15"/><path d="M11 20 C10 31 30 31 29 20 C29 14 11 14 11 20 Z"/><circle cx="16" cy="21" r="1.2"/><circle cx="24" cy="21" r="1.2"/><path d="M19 25 C19.5 26 20.5 26 21 25"/><path d="M14 31 C13 36 27 36 26 31"/></svg></div><div class="c-label clutter hide-sm" style="left:146px; bottom:44px;" aria-hidden="true">pancho was here</div><div class="clutter c-line c-blue hide-sm" style="top:124px; left:42px; width:26px" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M25 5C15 5 8 13 8 23s7 18 17 18c-6-4-10-11-10-18S19 9 25 5z"/></svg></div><div class="clutter c-line hide-sm" style="top:322px; left:40px; width:34px" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 2L9.5 7L14 8L9.5 9L8 14L6.5 9L2 8L6.5 7Z"/><path d="M26 14L27 17L30 18L27 19L26 22L25 19L22 18L25 17Z"/><path d="M16 26L16.8 28.5L19 29L16.8 29.6L16 32L15.2 29.6L13 29L15.2 28.5Z"/></svg></div><div class="clutter scrap pink hide-sm" style="right:-18px; top:420px; transform:rotate(-32deg)" aria-hidden="true"></div>
+        <svg class="doodle hide-sm" style="top:26px; right:40px; width:38px" viewBox="0 0 40 40"><path d="M20 4 L23 15 L34 15 L25 22 L28 33 L20 26 L12 33 L15 22 L6 15 L17 15 Z"/></svg>
+        <svg class="doodle hide-sm" style="top:300px; right:26px; width:34px; animation-delay:.8s" viewBox="0 0 40 40"><path d="M20 35 C15 28 4 22 4 14 C4 8 9 4 14 4 C17 4 19 6 20 8 C21 6 23 4 26 4 C31 4 36 8 36 14 C36 22 25 28 20 35Z"/></svg>
+        <svg class="doodle" style="top:150px; left:22px; width:34px; animation-delay:1.4s" viewBox="0 0 40 40"><path d="M20 20 C20 18 22 16 24 16 C28 16 30 20 28 24 C26 28 20 30 16 28 C12 26 10 20 12 16 C14 10 22 8 28 12"/></svg>
+        <svg class="doodle hide-sm" style="top:470px; left:24px; width:30px; animation-delay:.4s" viewBox="0 0 40 40"><path d="M20 4L22 16L34 18L22 20L20 32L18 20L6 18L18 16Z"/></svg>
+
+        <div class="hero">
+          <h1>millennial musings</h1>
+          <svg class="underline-svg" viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M3 9 C40 3, 80 13, 120 7 S 200 2, 240 8 S 285 10, 297 5"/></svg>
+          <p class="sub">notes, thoughts, and <span class="strike">overthinking</span> <span class="hl">writing</span> from San Isidro</p>
+        </div>
+
+        <div class="section-label">recent scribbles</div>
+        <div class="posts" id="home-posts"></div>
+
+        <div class="sticky" style="--r:4deg; background:var(--sticky-y); top:70px; right:58px;">
+          <span class="tape"></span>note to self: write more, worry less ♡
+        </div>
+        <div class="mnote" style="top:236px; right:60px; max-width:130px;">&larr; pick one, any one</div>
+        <div class="foot"><span>made with ♡ and too much coffee</span><span>does anyone read footers?</span></div>
+      </section>
+
+      <!-- WRITINGS -->
+      <section class="page" id="p-writings" role="tabpanel" aria-label="writings" hidden>
+        <div class="clutter ticket hide-sm" style="right:30px; bottom:4px; transform:rotate(-8deg)" aria-hidden="true"><svg viewBox="0 0 150 64">
+<path d="M0 0 H150 V24 a8 8 0 0 0 0 16 V64 H0 V40 a8 8 0 0 0 0 -16 Z"/><path class="perf" d="M108 4 V60"/>
+<text x="54" y="26" text-anchor="middle" font-size="15">ADMIT ONE</text><text x="54" y="46" text-anchor="middle" font-size="12">cine · San Isidro</text>
+<text x="129" y="38" text-anchor="middle" font-size="13" transform="rotate(-90 129 34)">No. 0217</text></svg></div>
+        <div class="clutter coffee hide-sm" style="--r:-30deg; right:-34px; top:-40px;" aria-hidden="true"></div><div class="clutter clip hide-sm" style="top:-8px; left:150px; transform:rotate(4deg)" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M7 4 L7 34 C7 39 15 39 15 34 L15 9 C15 6 11 6 11 9 L11 30"/><path class="shine" d="M8 8 L8 30"/></svg></div><div class="clutter c-line c-blue hide-sm" style="left:36px; top:250px; width:40px" aria-hidden="true"><svg viewBox="0 0 58 40"><path d="M2 14 C8 6 14 6 20 14 S 32 22 38 14 S 50 6 56 14"/><path d="M2 26 C8 18 14 18 20 26 S 32 34 38 26 S 50 18 56 26"/></svg></div><div class="clutter c-line hide-sm" style="left:36px; top:430px; width:40px" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9"/><ellipse cx="20" cy="20" rx="18" ry="5" transform="rotate(-18 20 20)"/><circle cx="4" cy="5" r=".8"/><circle cx="35" cy="34" r=".8"/><path d="M34 4 L35 7 L38 8 L35 9 L34 12 L33 9 L30 8 L33 7 Z"/></svg></div><div class="clutter c-line c-pink hide-sm" style="left:40px; bottom:80px; width:30px" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 20 C20 18 22 16 24 16 C28 16 30 20 28 24 C26 28 20 30 16 28 C12 26 10 20 12 16 C14 10 22 8 28 12"/></svg></div><div class="clutter scrap yellow hide-sm" style="left:-26px; top:120px; transform:rotate(-58deg)" aria-hidden="true"></div>
+        <svg class="doodle hide-sm" style="top:30px; right:40px; width:40px" viewBox="0 0 40 40"><path d="M6 8c4-2 8-2 14 0v24c-6-2-10-2-14 0V8z M20 8c4-2 10-2 14 0v24c-4-2-8-2-14 0V8z"/></svg>
+        <div id="w-list">
+          <h2>writings</h2>
+          <p class="soft">everything I have dared to put on the internet so far</p>
+          <div class="posts" id="all-posts"></div>
+        </div>
+        <article class="reader" id="w-reader" hidden>
+          <button class="back" type="button" id="w-back">&larr; back to all writings</button>
+          <h2 id="r-title"></h2>
+          <div class="post meta" id="r-meta" style="border:0;background:none;padding:0;cursor:default;transform:none;animation:none;box-shadow:none"></div>
+          <div class="body" id="r-body"></div>
+        </article>
+        <div class="foot"><span>more pages coming soon</span><span>&#8594;</span></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="page" id="p-about" role="tabpanel" aria-label="about" hidden>
+        <div class="clutter scrap yellow hide-sm" style="right:140px; top:6px; transform:rotate(8deg)" aria-hidden="true"></div><div class="scrap-quote clutter hide-sm" style="right:40px; bottom:40px; z-index:3" aria-hidden="true">Nothing terrifies me more than the ocean and space.<small>torn from “solitude”</small></div>
+        <div class="clutter paws hide-sm" style="right:30px; bottom:16px; transform:rotate(-8deg)" aria-hidden="true"><svg viewBox="0 0 200 44"><g transform="translate(10 34) rotate(70)"><ellipse cx="0" cy="4" rx="5" ry="4.2"/><circle cx="-5.5" cy="-3" r="2"/><circle cx="-2" cy="-6.5" r="2"/><circle cx="2" cy="-6.5" r="2"/><circle cx="5.5" cy="-3" r="2"/></g><g transform="translate(36 22) rotate(80)"><ellipse cx="0" cy="4" rx="5" ry="4.2"/><circle cx="-5.5" cy="-3" r="2"/><circle cx="-2" cy="-6.5" r="2"/><circle cx="2" cy="-6.5" r="2"/><circle cx="5.5" cy="-3" r="2"/></g><g transform="translate(62 36) rotate(70)"><ellipse cx="0" cy="4" rx="5" ry="4.2"/><circle cx="-5.5" cy="-3" r="2"/><circle cx="-2" cy="-6.5" r="2"/><circle cx="2" cy="-6.5" r="2"/><circle cx="5.5" cy="-3" r="2"/></g><g transform="translate(88 22) rotate(85)"><ellipse cx="0" cy="4" rx="5" ry="4.2"/><circle cx="-5.5" cy="-3" r="2"/><circle cx="-2" cy="-6.5" r="2"/><circle cx="2" cy="-6.5" r="2"/><circle cx="5.5" cy="-3" r="2"/></g><g transform="translate(114 34) rotate(75)"><ellipse cx="0" cy="4" rx="5" ry="4.2"/><circle cx="-5.5" cy="-3" r="2"/><circle cx="-2" cy="-6.5" r="2"/><circle cx="2" cy="-6.5" r="2"/><circle cx="5.5" cy="-3" r="2"/></g><g transform="translate(140 22) rotate(85)"><ellipse cx="0" cy="4" rx="5" ry="4.2"/><circle cx="-5.5" cy="-3" r="2"/><circle cx="-2" cy="-6.5" r="2"/><circle cx="2" cy="-6.5" r="2"/><circle cx="5.5" cy="-3" r="2"/></g><g transform="translate(166 34) rotate(72)"><ellipse cx="0" cy="4" rx="5" ry="4.2"/><circle cx="-5.5" cy="-3" r="2"/><circle cx="-2" cy="-6.5" r="2"/><circle cx="2" cy="-6.5" r="2"/><circle cx="5.5" cy="-3" r="2"/></g><g transform="translate(192 22) rotate(82)"><ellipse cx="0" cy="4" rx="5" ry="4.2"/><circle cx="-5.5" cy="-3" r="2"/><circle cx="-2" cy="-6.5" r="2"/><circle cx="2" cy="-6.5" r="2"/><circle cx="5.5" cy="-3" r="2"/></g></svg></div><div class="clutter flower hide-sm" style="left:20px; top:250px; transform:rotate(16deg) scale(.85)" aria-hidden="true"><svg viewBox="0 0 80 90"><path d="M40 44 C38 60 34 72 30 86"/><path class="leaf" d="M35 66 C26 60 20 62 18 66 C24 70 30 70 35 66Z"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(0 40 40)"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(72 40 40)"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(144 40 40)"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(216 40 40)"/><ellipse cx="40" cy="26" rx="7" ry="14" transform="rotate(288 40 40)"/><circle cx="40" cy="40" r="5"/></svg></div><div class="clutter c-line c-pink hide-sm" style="right:60px; top:36px; width:42px" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 2L9.5 7L14 8L9.5 9L8 14L6.5 9L2 8L6.5 7Z"/><path d="M26 14L27 17L30 18L27 19L26 22L25 19L22 18L25 17Z"/><path d="M16 26L16.8 28.5L19 29L16.8 29.6L16 32L15.2 29.6L13 29L15.2 28.5Z"/></svg></div><div class="clutter coffee hide-sm" style="--r:60deg; left:-48px; bottom:-50px;" aria-hidden="true"></div>
+        <h2>hi, I am Heimar</h2>
+        <div class="about-grid">
+          <div class="snaps">
+            <figure class="photo snap-a">
+              <span class="tape" style="background:var(--tape-p)"></span>
+              <img src="images/me.jpg" alt="Heimar smiling in a red floral top">
+              <figcaption class="cap">that's me!</figcaption>
+            </figure>
+            <figure class="photo snap-b">
+              <span class="tape" style="background:var(--tape-m); rotate: 6deg"></span>
+              <img src="images/me-and-pancho.jpg" alt="Heimar on the couch with Pancho, her chihuahua, curled up asleep">
+              <figcaption class="cap">me and Pancho ♡</figcaption>
+            </figure>
+          </div>
+          <div class="bio">
+            <p>I am a never-ending <span class="hl">work in progress</span>, I scribble a lot. Sometimes in journals and post-its, sometimes here.</p>
+            <p>My chihuahua-son Pancho is my world.</p>
+            <p>My dream is to be as cool as Dakota Johnson.</p>
+            <svg class="doodle bio-heart" viewBox="0 0 40 40"><path d="M20 35 C15 28 4 22 4 14 C4 8 9 4 14 4 C17 4 19 6 20 8 C21 6 23 4 26 4 C31 4 36 8 36 14 C36 22 25 28 20 35Z"/></svg>
+          </div>
+        </div>
+        <div class="mnote pancho-note">&larr; he is sleeping, shh</div>
+        <div class="foot"><span>this page is a work in progress, like me</span><span>♡</span></div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="page" id="p-contact" role="tabpanel" aria-label="contact" hidden>
+        <div class="clutter c-line hide-sm" style="right:24px; top:300px; width:150px" aria-hidden="true"><svg viewBox="0 0 96 36"><path d="M60 10 L92 2 L76 30 L70 18 Z"/><path d="M70 18 L92 2"/><path d="M58 22 C40 30 30 18 18 28 C10 34 6 30 2 34" stroke-dasharray="3 5" style="animation:none"/></svg></div><div class="clutter pstamp hide-sm" style="right:250px; top:14px; transform:rotate(5deg)" aria-hidden="true"><svg viewBox="0 0 74 88"><path d="M0 0 L1 0 A3 3 0 0 0 7 0 L9 0 A3 3 0 0 0 15 0 L17 0 A3 3 0 0 0 23 0 L25 0 A3 3 0 0 0 31 0 L33 0 A3 3 0 0 0 39 0 L41 0 A3 3 0 0 0 47 0 L49 0 A3 3 0 0 0 55 0 L57 0 A3 3 0 0 0 63 0 L65 0 A3 3 0 0 0 71 0 L74 0 L74 1 A3 3 0 0 0 74 7 L74 9 A3 3 0 0 0 74 15 L74 17 A3 3 0 0 0 74 23 L74 25 A3 3 0 0 0 74 31 L74 33 A3 3 0 0 0 74 39 L74 41 A3 3 0 0 0 74 47 L74 49 A3 3 0 0 0 74 55 L74 57 A3 3 0 0 0 74 63 L74 65 A3 3 0 0 0 74 71 L74 73 A3 3 0 0 0 74 79 L74 81 A3 3 0 0 0 74 87 L74 88 L73 88 A3 3 0 0 0 67 88 L65 88 A3 3 0 0 0 59 88 L57 88 A3 3 0 0 0 51 88 L49 88 A3 3 0 0 0 43 88 L41 88 A3 3 0 0 0 35 88 L33 88 A3 3 0 0 0 27 88 L25 88 A3 3 0 0 0 19 88 L17 88 A3 3 0 0 0 11 88 L9 88 A3 3 0 0 0 3 88 L0 88 L0 87 A3 3 0 0 0 0 81 L0 79 A3 3 0 0 0 0 73 L0 71 A3 3 0 0 0 0 65 L0 63 A3 3 0 0 0 0 57 L0 55 A3 3 0 0 0 0 49 L0 47 A3 3 0 0 0 0 41 L0 39 A3 3 0 0 0 0 33 L0 31 A3 3 0 0 0 0 25 L0 23 A3 3 0 0 0 0 17 L0 15 A3 3 0 0 0 0 9 L0 7 A3 3 0 0 0 0 1 Z" fill="#fff"/><rect x="7" y="7" width="60" height="74" fill="#FCE1EA" stroke="rgba(217,101,138,.4)"/><text x="37" y="38" text-anchor="middle" font-size="24" fill="#D9658A">♡</text><text x="37" y="56" text-anchor="middle" font-size="13" fill="#D9658A" style="font-family:var(--hand)">correo</text><text x="37" y="70" text-anchor="middle" font-size="13" fill="#D9658A" style="font-family:var(--hand)">de amor</text></svg></div><div class="clutter postmark hide-sm" style="right:300px; top:40px; transform:rotate(-12deg)" aria-hidden="true"><svg viewBox="0 0 112 68"><circle cx="34" cy="34" r="26"/><circle cx="34" cy="34" r="20"/><text x="34" y="31" text-anchor="middle">SAN ISIDRO</text><text x="34" y="44" text-anchor="middle">PZ · CR</text><path d="M64 22 C72 18 80 26 88 22 S104 18 110 22"/><path d="M64 34 C72 30 80 38 88 34 S104 30 110 34"/><path d="M64 46 C72 42 80 50 88 46 S104 42 110 46"/></svg></div><div class="clutter c-line c-blue hide-sm" style="left:38px; top:200px; width:36px" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 30 C14 10 30 6 44 12"/><path d="M38 6 L45 12 L37 16"/></svg></div>
+        <h2>pass me a note</h2>
+        <p class="soft">fold it twice, slide it across the desk</p>
+        <form id="note-form" novalidate>
+          <div class="field"><label for="c-name">your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="c-email">where I can write back</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="c-msg">your note</label><textarea id="c-msg" name="message" required></textarea></div>
+          <button class="btn" type="submit">send it</button>
+          <div class="sent" id="sent" role="status" hidden></div>
+        </form>
+        <form class="mailing" id="mail-form" novalidate>
+          <span class="tape" style="background:var(--tape-m)"></span>
+          <h3>get my scribbles by mail</h3>
+          <p class="soft">new pages, straight to your inbox. no spam, only musings.</p>
+          <div class="mail-row"><label class="sr" for="m-email">your email</label><input id="m-email" name="email" type="email" placeholder="you@somewhere" autocomplete="email" required><button class="btn" type="submit">sign me up</button></div>
+          <div class="sent" id="mail-sent" role="status" hidden></div>
+        </form>
+        <div class="sticky" style="--r:5deg; background:var(--sticky-p); top:110px; right:46px;">
+          <span class="tape"></span>p.s. I read every message, pinky promise
+        </div>
+        <svg class="doodle hide-sm" style="bottom:70px; right:80px; width:46px" viewBox="0 0 40 40"><path d="M4 10h32v20H4V10z M4 10l16 12L36 10"/></svg>
+        <div class="foot"><span>replies may arrive by carrier pigeon</span><span>✉</span></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/sound.js"></script>
+<script src="js/posts.js"></script>
+<script src="js/notebook.js"></script>
+</body>
+</html>
