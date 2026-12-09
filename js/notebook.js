@@ -12,7 +12,7 @@ const FORMS = {
   note: "",     // "pass me a note" form
   mailing: ""   // "get my scribbles by mail" sign-up (or the Substack link, see below)
 };
-const SUBSTACK_URL = ""; // if set, the mailing sign-up opens Substack with the email filled in
+const SUBSTACK_URL = "https://heimarmiranda.substack.com"; // if set, the mailing sign-up opens Substack with the email filled in
 
 const SITE = "heimiranda";
 const POSTS = window.POSTS, Sound = window.Sound;
@@ -123,8 +123,13 @@ document.getElementById("mail-form").addEventListener("submit", e => {
   if (!e.target.reportValidity()) return;
   if (SUBSTACK_URL) {
     const email = document.getElementById("m-email").value;
-    window.open(`${SUBSTACK_URL.replace(/\/$/, "")}/subscribe?email=${encodeURIComponent(email)}`, "_blank", "noopener");
-    Sound.fx.fold(); return;
+    const url = `${SUBSTACK_URL.replace(/\/$/, "")}/subscribe?email=${encodeURIComponent(email)}`;
+    const msg = document.getElementById("mail-sent");
+    msg.textContent = "almost there! finish signing up in the Substack tab that just opened.";
+    msg.hidden = false; Sound.fx.fold();
+    const tab = window.open(url, "_blank");
+    if (tab) tab.opener = null; else location.href = url;   // if the browser blocks new tabs, go there directly
+    return;
   }
   send(e.target, FORMS.mailing, "mail-sent", "you're on the list! new pages will find you.",
     "almost! the mailing list opens soon.");
